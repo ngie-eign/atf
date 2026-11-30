@@ -494,6 +494,7 @@ api_not_implemented(struct context* ctx)
     format_reason_fmt(&reason, NULL, 0,
                       "This API is only available on FreeBSD");
     fail_requirement(ctx, &reason);
+
     return atf_no_error();
 }
 #endif

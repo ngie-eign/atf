@@ -181,7 +181,7 @@ ATF_TC_HEAD(require_feature_negative, tc)
     atf_tc_set_md_var(
         tc, "descr",
         "atf_require_feature: skips test if the target OS feature is not "
-        "found.");
+	"found.");
 }
 ATF_TC_BODY(require_feature_negative, tc)
 {

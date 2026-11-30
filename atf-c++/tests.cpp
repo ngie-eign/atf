@@ -65,7 +65,7 @@ detail::atf_tp_writer::atf_tp_writer(std::ostream& os) :
     m_os(os),
     m_is_first(true)
 {
-    m_os << "Content-Type: application/X-atf-tp; version=\"1\"\n\n";
+    m_os << "Content-Type: application/X-atf-tp; version=\"2\"\n\n";
 }
 
 void
