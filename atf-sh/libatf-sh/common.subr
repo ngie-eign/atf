@@ -542,7 +542,7 @@ _atf_has_tc()
 #
 _atf_list_tcs()
 {
-    echo 'Content-Type: application/X-atf-tp; version="1"'
+    echo 'Content-Type: application/X-atf-tp; version="2"'
     echo
 
     set -- ${Test_Cases}

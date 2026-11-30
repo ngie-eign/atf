@@ -241,7 +241,7 @@ list_tcs(const atf_tp_t* tp)
     const atf_tc_t** tcs;
     const atf_tc_t* const* tcsptr;
 
-    printf("Content-Type: application/X-atf-tp; version=\"1\"\n\n");
+    printf("Content-Type: application/X-atf-tp; version=\"2\"\n\n");
 
     tcs = atf_tp_get_tcs(tp);
     INV(tcs != NULL); /* Should be checked. */

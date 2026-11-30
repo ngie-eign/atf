@@ -101,7 +101,15 @@ ATF_TEST_CASE_BODY(atf_tp_writer)
         RESET;
 
         atf::tests::detail::atf_tp_writer w(ss);
-        expss << "Content-Type: application/X-atf-tp; version=\"1\"\n\n";
+        expss << "Content-Type: application/X-atf-tp; version=\"2\"\n\n";
+        CHECK;
+    }
+
+    {
+        RESET;
+
+        atf::tests::detail::atf_tp_writer w(ss);
+        expss << "Content-Type: application/X-atf-tp; version=\"2\"\n\n";
         CHECK;
 
         w.start_tc("test1");
@@ -116,7 +124,7 @@ ATF_TEST_CASE_BODY(atf_tp_writer)
         RESET;
 
         atf::tests::detail::atf_tp_writer w(ss);
-        expss << "Content-Type: application/X-atf-tp; version=\"1\"\n\n";
+        expss << "Content-Type: application/X-atf-tp; version=\"2\"\n\n";
         CHECK;
 
         w.start_tc("test1");
@@ -138,7 +146,7 @@ ATF_TEST_CASE_BODY(atf_tp_writer)
         RESET;
 
         atf::tests::detail::atf_tp_writer w(ss);
-        expss << "Content-Type: application/X-atf-tp; version=\"1\"\n\n";
+        expss << "Content-Type: application/X-atf-tp; version=\"2\"\n\n";
         CHECK;
 
         w.start_tc("test1");
