@@ -52,7 +52,7 @@ ATF_TEST_CASE_BODY(cat_file__empty)
     std::cout.flush();
     close(STDOUT_FILENO);
 
-    ATF_REQUIRE_EQ("", read_file("captured.txt"));
+    ATF_REQUIRE_STREQ("", read_file("captured.txt"));
 }
 
 ATF_TEST_CASE_WITHOUT_HEAD(cat_file__one_line);
@@ -64,7 +64,8 @@ ATF_TEST_CASE_BODY(cat_file__one_line)
     std::cout.flush();
     close(STDOUT_FILENO);
 
-    ATF_REQUIRE_EQ("PREFIXThis is a single line\n", read_file("captured.txt"));
+    ATF_REQUIRE_STREQ("PREFIXThis is a single line\n",
+                      read_file("captured.txt"));
 }
 
 ATF_TEST_CASE_WITHOUT_HEAD(cat_file__several_lines);
@@ -76,8 +77,8 @@ ATF_TEST_CASE_BODY(cat_file__several_lines)
     std::cout.flush();
     close(STDOUT_FILENO);
 
-    ATF_REQUIRE_EQ(">First\n>Second line\n>And third\n",
-                   read_file("captured.txt"));
+    ATF_REQUIRE_STREQ(">First\n>Second line\n>And third\n",
+                      read_file("captured.txt"));
 }
 
 ATF_TEST_CASE_WITHOUT_HEAD(cat_file__no_newline_eof);
@@ -89,7 +90,7 @@ ATF_TEST_CASE_BODY(cat_file__no_newline_eof)
     std::cout.flush();
     close(STDOUT_FILENO);
 
-    ATF_REQUIRE_EQ("PREFIXFoo\nPREFIX bar baz", read_file("captured.txt"));
+    ATF_REQUIRE_STREQ("PREFIXFoo\nPREFIX bar baz", read_file("captured.txt"));
 }
 
 ATF_TEST_CASE_WITHOUT_HEAD(compare_file__empty__match);
@@ -166,7 +167,7 @@ ATF_TEST_CASE_BODY(copy_file__empty)
     ATF_REQUIRE(atf::utils::compare_file("dest.txt", ""));
     struct stat sb;
     ATF_REQUIRE(stat("dest.txt", &sb) != -1);
-    ATF_REQUIRE_EQ(0520, sb.st_mode & 0xfff);
+    ATF_REQUIRE_INTEQ(0520, sb.st_mode & 0xfff);
 }
 
 ATF_TEST_CASE_WITHOUT_HEAD(copy_file__some_contents);
@@ -182,7 +183,7 @@ ATF_TEST_CASE_BODY(create_file)
 {
     atf::utils::create_file("test.txt", "This is a %d test");
 
-    ATF_REQUIRE_EQ("This is a %d test", read_file("test.txt"));
+    ATF_REQUIRE_STREQ("This is a %d test", read_file("test.txt"));
 }
 
 ATF_TEST_CASE_WITHOUT_HEAD(file_exists);
@@ -211,15 +212,15 @@ ATF_TEST_CASE_BODY(fork)
     int status;
     ATF_REQUIRE(waitpid(pid, &status, 0) != -1);
     ATF_REQUIRE(WIFEXITED(status));
-    ATF_REQUIRE_EQ(EXIT_SUCCESS, WEXITSTATUS(status));
+    ATF_REQUIRE_INTEQ(EXIT_SUCCESS, WEXITSTATUS(status));
 
     std::ostringstream out_name;
     out_name << "atf_utils_fork_" << pid << "_out.txt";
     std::ostringstream err_name;
     err_name << "atf_utils_fork_" << pid << "_err.txt";
 
-    ATF_REQUIRE_EQ("Child stdout\n", read_file(out_name.str()));
-    ATF_REQUIRE_EQ("Child stderr\n", read_file(err_name.str()));
+    ATF_REQUIRE_STREQ("Child stdout\n", read_file(out_name.str()));
+    ATF_REQUIRE_STREQ("Child stderr\n", read_file(err_name.str()));
 }
 
 ATF_TEST_CASE_WITHOUT_HEAD(grep_collection__set);
@@ -280,7 +281,7 @@ ATF_TEST_CASE_BODY(redirect__stdout)
     std::cout << "The printed message";
     std::cout.flush();
 
-    ATF_REQUIRE_EQ("The printed message", read_file("captured.txt"));
+    ATF_REQUIRE_STREQ("The printed message", read_file("captured.txt"));
 }
 
 ATF_TEST_CASE_WITHOUT_HEAD(redirect__stderr);
@@ -291,7 +292,7 @@ ATF_TEST_CASE_BODY(redirect__stderr)
     std::cerr << "The printed message";
     std::cerr.flush();
 
-    ATF_REQUIRE_EQ("The printed message", read_file("captured.txt"));
+    ATF_REQUIRE_STREQ("The printed message", read_file("captured.txt"));
 }
 
 ATF_TEST_CASE_WITHOUT_HEAD(redirect__other);
@@ -302,7 +303,7 @@ ATF_TEST_CASE_BODY(redirect__other)
     ATF_REQUIRE(write(15, message.c_str(), message.length()) != -1);
     close(15);
 
-    ATF_REQUIRE_EQ(message, read_file("captured.txt"));
+    ATF_REQUIRE_STREQ(message, read_file("captured.txt"));
 }
 
 static void
@@ -330,7 +331,7 @@ ATF_TEST_CASE_BODY(wait__ok)
         int status;
         ATF_REQUIRE(waitpid(control, &status, 0) != -1);
         ATF_REQUIRE(WIFEXITED(status));
-        ATF_REQUIRE_EQ(EXIT_SUCCESS, WEXITSTATUS(status));
+        ATF_REQUIRE_INTEQ(EXIT_SUCCESS, WEXITSTATUS(status));
     }
 }
 
@@ -374,7 +375,7 @@ ATF_TEST_CASE_BODY(wait__invalid_exitstatus)
         int status;
         ATF_REQUIRE(waitpid(control, &status, 0) != -1);
         ATF_REQUIRE(WIFEXITED(status));
-        ATF_REQUIRE_EQ(EXIT_FAILURE, WEXITSTATUS(status));
+        ATF_REQUIRE_INTEQ(EXIT_FAILURE, WEXITSTATUS(status));
     }
 }
 
@@ -389,7 +390,7 @@ ATF_TEST_CASE_BODY(wait__invalid_stdout)
         int status;
         ATF_REQUIRE(waitpid(control, &status, 0) != -1);
         ATF_REQUIRE(WIFEXITED(status));
-        ATF_REQUIRE_EQ(EXIT_FAILURE, WEXITSTATUS(status));
+        ATF_REQUIRE_INTEQ(EXIT_FAILURE, WEXITSTATUS(status));
     }
 }
 
@@ -404,7 +405,7 @@ ATF_TEST_CASE_BODY(wait__invalid_stderr)
         int status;
         ATF_REQUIRE(waitpid(control, &status, 0) != -1);
         ATF_REQUIRE(WIFEXITED(status));
-        ATF_REQUIRE_EQ(EXIT_FAILURE, WEXITSTATUS(status));
+        ATF_REQUIRE_INTEQ(EXIT_FAILURE, WEXITSTATUS(status));
     }
 }
 

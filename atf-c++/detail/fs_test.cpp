@@ -254,7 +254,7 @@ ATF_TEST_CASE_BODY(directory_read)
     create_files();
 
     directory d(path("files"));
-    ATF_REQUIRE_EQ(d.size(), 4);
+    ATF_REQUIRE_INTEQ(d.size(), 4);
     ATF_REQUIRE(d.find(".") != d.end());
     ATF_REQUIRE(d.find("..") != d.end());
     ATF_REQUIRE(d.find("dir") != d.end());
@@ -307,7 +307,7 @@ ATF_TEST_CASE_BODY(directory_names)
 
     directory d(path("files"));
     std::set<std::string> ns = d.names();
-    ATF_REQUIRE_EQ(ns.size(), 4);
+    ATF_REQUIRE_INTEQ(ns.size(), 4);
     ATF_REQUIRE(ns.find(".") != ns.end());
     ATF_REQUIRE(ns.find("..") != ns.end());
     ATF_REQUIRE(ns.find("dir") != ns.end());

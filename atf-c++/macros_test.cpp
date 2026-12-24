@@ -229,7 +229,7 @@ ATF_TEST_CASE_BODY(h_require_eq)
     long v2 = atf::text::to_type<long>(get_config_var("v2"));
 
     create_ctl_file("before");
-    ATF_REQUIRE_EQ(v1, v2);
+    ATF_REQUIRE_INTEQ(v1, v2);
     create_ctl_file("after");
 }
 

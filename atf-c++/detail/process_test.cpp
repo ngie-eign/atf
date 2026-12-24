@@ -62,14 +62,14 @@ ATF_TEST_CASE_BODY(argv_array_init_carray)
         const char* const carray[] = { NULL };
         atf::process::argv_array argv(carray);
 
-        ATF_REQUIRE_EQ(argv.size(), 0);
+        ATF_REQUIRE_INTEQ(argv.size(), 0);
     }
 
     {
         const char* const carray[] = { "arg0", NULL };
         atf::process::argv_array argv(carray);
 
-        ATF_REQUIRE_EQ(argv.size(), 1);
+        ATF_REQUIRE_INTEQ(argv.size(), 1);
         ATF_REQUIRE(std::strcmp(argv[0], carray[0]) == 0);
     }
 
@@ -77,7 +77,7 @@ ATF_TEST_CASE_BODY(argv_array_init_carray)
         const char* const carray[] = { "arg0", "arg1", "arg2", NULL };
         atf::process::argv_array argv(carray);
 
-        ATF_REQUIRE_EQ(argv.size(), 3);
+        ATF_REQUIRE_INTEQ(argv.size(), 3);
         ATF_REQUIRE(std::strcmp(argv[0], carray[0]) == 0);
         ATF_REQUIRE(std::strcmp(argv[1], carray[1]) == 0);
         ATF_REQUIRE(std::strcmp(argv[2], carray[2]) == 0);
@@ -97,7 +97,7 @@ ATF_TEST_CASE_BODY(argv_array_init_col)
         std::vector<std::string> col;
         atf::process::argv_array argv(col);
 
-        ATF_REQUIRE_EQ(argv.size(), 0);
+        ATF_REQUIRE_INTEQ(argv.size(), 0);
     }
 
     {
@@ -105,7 +105,7 @@ ATF_TEST_CASE_BODY(argv_array_init_col)
         col.push_back("arg0");
         atf::process::argv_array argv(col);
 
-        ATF_REQUIRE_EQ(argv.size(), 1);
+        ATF_REQUIRE_INTEQ(argv.size(), 1);
         ATF_REQUIRE_EQ(argv[0], col[0]);
     }
 
@@ -116,7 +116,7 @@ ATF_TEST_CASE_BODY(argv_array_init_col)
         col.push_back("arg2");
         atf::process::argv_array argv(col);
 
-        ATF_REQUIRE_EQ(argv.size(), 3);
+        ATF_REQUIRE_INTEQ(argv.size(), 3);
         ATF_REQUIRE_EQ(argv[0], col[0]);
         ATF_REQUIRE_EQ(argv[1], col[1]);
         ATF_REQUIRE_EQ(argv[2], col[2]);
@@ -134,7 +134,7 @@ ATF_TEST_CASE_BODY(argv_array_init_empty)
 {
     atf::process::argv_array argv;
 
-    ATF_REQUIRE_EQ(argv.size(), 0);
+    ATF_REQUIRE_INTEQ(argv.size(), 0);
 }
 
 ATF_TEST_CASE(argv_array_init_varargs);
@@ -149,14 +149,14 @@ ATF_TEST_CASE_BODY(argv_array_init_varargs)
     {
         atf::process::argv_array argv("arg0", NULL);
 
-        ATF_REQUIRE_EQ(argv.size(), 1);
+        ATF_REQUIRE_INTEQ(argv.size(), 1);
         ATF_REQUIRE_EQ(argv[0], std::string("arg0"));
     }
 
     {
         atf::process::argv_array argv("arg0", "arg1", "arg2", NULL);
 
-        ATF_REQUIRE_EQ(argv.size(), 3);
+        ATF_REQUIRE_INTEQ(argv.size(), 3);
         ATF_REQUIRE_EQ(argv[0], std::string("arg0"));
         ATF_REQUIRE_EQ(argv[1], std::string("arg1"));
         ATF_REQUIRE_EQ(argv[2], std::string("arg2"));
@@ -179,7 +179,7 @@ ATF_TEST_CASE_BODY(argv_array_assign)
     argv_array argv2 = argv_array(carray2);
 
     argv2 = argv1;
-    ATF_REQUIRE_EQ(argv2.size(), argv1.size());
+    ATF_REQUIRE_INTEQ(argv2.size(), argv1.size());
     ATF_REQUIRE(std::strcmp(argv2[0], argv1[0]) == 0);
 
     ATF_REQUIRE(argv2.exec_argv() != argv1.exec_argv());
@@ -207,7 +207,7 @@ ATF_TEST_CASE_BODY(argv_array_copy)
     argv_array argv1 = argv_array(carray);
     argv_array argv2 = argv1;
 
-    ATF_REQUIRE_EQ(argv2.size(), argv1.size());
+    ATF_REQUIRE_INTEQ(argv2.size(), argv1.size());
     ATF_REQUIRE(std::strcmp(argv2[0], argv1[0]) == 0);
 
     ATF_REQUIRE(argv2.exec_argv() != argv1.exec_argv());
@@ -231,7 +231,7 @@ ATF_TEST_CASE_BODY(argv_array_exec_argv)
     {
         argv_array argv;
         const char* const* eargv = argv.exec_argv();
-        ATF_REQUIRE_EQ(array_size(eargv), 0);
+        ATF_REQUIRE_INTEQ(array_size(eargv), 0);
         ATF_REQUIRE_EQ(eargv[0], static_cast<const char*>(NULL));
     }
 
@@ -239,7 +239,7 @@ ATF_TEST_CASE_BODY(argv_array_exec_argv)
         const char* const carray[] = { "arg0", NULL };
         argv_array argv(carray);
         const char* const* eargv = argv.exec_argv();
-        ATF_REQUIRE_EQ(array_size(eargv), 1);
+        ATF_REQUIRE_INTEQ(array_size(eargv), 1);
         ATF_REQUIRE(std::strcmp(eargv[0], "arg0") == 0);
         ATF_REQUIRE_EQ(eargv[1], static_cast<const char*>(NULL));
     }
@@ -249,7 +249,7 @@ ATF_TEST_CASE_BODY(argv_array_exec_argv)
         col.push_back("arg0");
         argv_array argv(col);
         const char* const* eargv = argv.exec_argv();
-        ATF_REQUIRE_EQ(array_size(eargv), 1);
+        ATF_REQUIRE_INTEQ(array_size(eargv), 1);
         ATF_REQUIRE(std::strcmp(eargv[0], "arg0") == 0);
         ATF_REQUIRE_EQ(eargv[1], static_cast<const char*>(NULL));
     }
@@ -270,7 +270,7 @@ ATF_TEST_CASE_BODY(argv_array_iter)
     vector.push_back("arg2");
 
     argv_array argv(vector);
-    ATF_REQUIRE_EQ(argv.size(), 3);
+    ATF_REQUIRE_INTEQ(argv.size(), 3);
     std::vector<std::string>::size_type pos = 0;
     for (argv_array::const_iterator iter = argv.begin(); iter != argv.end();
          iter++) {
@@ -292,7 +292,7 @@ ATF_TEST_CASE_BODY(exec_failure)
 {
     const atf::process::status s = exec_process_helpers(*this, "exit-failure");
     ATF_REQUIRE(s.exited());
-    ATF_REQUIRE_EQ(s.exitstatus(), EXIT_FAILURE);
+    ATF_REQUIRE_INTEQ(s.exitstatus(), EXIT_FAILURE);
 }
 
 ATF_TEST_CASE(exec_success);
@@ -304,7 +304,7 @@ ATF_TEST_CASE_BODY(exec_success)
 {
     const atf::process::status s = exec_process_helpers(*this, "exit-success");
     ATF_REQUIRE(s.exited());
-    ATF_REQUIRE_EQ(s.exitstatus(), EXIT_SUCCESS);
+    ATF_REQUIRE_INTEQ(s.exitstatus(), EXIT_SUCCESS);
 }
 
 // ------------------------------------------------------------------------

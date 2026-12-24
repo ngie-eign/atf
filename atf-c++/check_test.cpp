@@ -254,7 +254,7 @@ ATF_TEST_CASE_BODY(exec_exitstatus)
                                                               "exit-success");
         ATF_REQUIRE(r->exited());
         ATF_REQUIRE(!r->signaled());
-        ATF_REQUIRE_EQ(r->exitcode(), EXIT_SUCCESS);
+        ATF_REQUIRE_INTEQ(r->exitcode(), EXIT_SUCCESS);
     }
 
     {
@@ -262,7 +262,7 @@ ATF_TEST_CASE_BODY(exec_exitstatus)
                                                               "exit-failure");
         ATF_REQUIRE(r->exited());
         ATF_REQUIRE(!r->signaled());
-        ATF_REQUIRE_EQ(r->exitcode(), EXIT_FAILURE);
+        ATF_REQUIRE_INTEQ(r->exitcode(), EXIT_FAILURE);
     }
 
     {
@@ -270,7 +270,7 @@ ATF_TEST_CASE_BODY(exec_exitstatus)
                                                               "exit-signal");
         ATF_REQUIRE(!r->exited());
         ATF_REQUIRE(r->signaled());
-        ATF_REQUIRE_EQ(r->termsig(), SIGKILL);
+        ATF_REQUIRE_INTEQ(r->termsig(), SIGKILL);
     }
 }
 
@@ -282,11 +282,11 @@ check_lines(const std::string& path, const char* outname, const char* resname)
 
     std::string line;
     std::getline(f, line);
-    ATF_REQUIRE_EQ(line,
-                   std::string("Line 1 to ") + outname + " for " + resname);
+    ATF_REQUIRE_STREQ(line,
+                      std::string("Line 1 to ") + outname + " for " + resname);
     std::getline(f, line);
-    ATF_REQUIRE_EQ(line,
-                   std::string("Line 2 to ") + outname + " for " + resname);
+    ATF_REQUIRE_STREQ(line,
+                      std::string("Line 2 to ") + outname + " for " + resname);
 }
 
 ATF_TEST_CASE(exec_stdout_stderr);
@@ -302,13 +302,13 @@ ATF_TEST_CASE_BODY(exec_stdout_stderr)
                                                            "stdout-stderr",
                                                            "result1");
     ATF_REQUIRE(r1->exited());
-    ATF_REQUIRE_EQ(r1->exitcode(), EXIT_SUCCESS);
+    ATF_REQUIRE_INTEQ(r1->exitcode(), EXIT_SUCCESS);
 
     std::unique_ptr<atf::check::check_result> r2 = do_exec(this,
                                                            "stdout-stderr",
                                                            "result2");
     ATF_REQUIRE(r2->exited());
-    ATF_REQUIRE_EQ(r2->exitcode(), EXIT_SUCCESS);
+    ATF_REQUIRE_INTEQ(r2->exitcode(), EXIT_SUCCESS);
 
     const std::string out1 = r1->stdout_path();
     const std::string out2 = r2->stdout_path();
@@ -353,7 +353,7 @@ ATF_TEST_CASE_BODY(exec_unknown)
     atf::process::argv_array argva(argv);
     std::unique_ptr<atf::check::check_result> r = atf::check::exec(argva);
     ATF_REQUIRE(r->exited());
-    ATF_REQUIRE_EQ(r->exitcode(), 127);
+    ATF_REQUIRE_INTEQ(r->exitcode(), 127);
 }
 
 // ------------------------------------------------------------------------

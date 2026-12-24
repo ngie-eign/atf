@@ -66,7 +66,7 @@ ATF_TEST_CASE_BODY(throw_atf_error_libc)
     try {
         atf::throw_atf_error(atf_libc_error(1, "System error 1"));
     } catch (const atf::system_error& e) {
-        ATF_REQUIRE(e.code() == 1);
+        ATF_REQUIRE_INTEQ(e.code(), 1);
         ATF_REQUIRE(std::string(e.what()).find("System error 1") !=
                     std::string::npos);
     } catch (const std::exception& e) {

@@ -30,32 +30,32 @@ ATF_TEST_CASE_BODY(join)
 
         words.clear();
         str = join(words, ",");
-        ATF_REQUIRE_EQ(str, "");
+        ATF_REQUIRE_STREQ(str, "");
 
         words.clear();
         words.push_back("");
         str = join(words, ",");
-        ATF_REQUIRE_EQ(str, "");
+        ATF_REQUIRE_STREQ(str, "");
 
         words.clear();
         words.push_back("");
         words.push_back("");
         str = join(words, ",");
-        ATF_REQUIRE_EQ(str, ",");
+        ATF_REQUIRE_STREQ(str, ",");
 
         words.clear();
         words.push_back("foo");
         words.push_back("");
         words.push_back("baz");
         str = join(words, ",");
-        ATF_REQUIRE_EQ(str, "foo,,baz");
+        ATF_REQUIRE_STREQ(str, "foo,,baz");
 
         words.clear();
         words.push_back("foo");
         words.push_back("bar");
         words.push_back("baz");
         str = join(words, ",");
-        ATF_REQUIRE_EQ(str, "foo,bar,baz");
+        ATF_REQUIRE_STREQ(str, "foo,bar,baz");
     }
 
     // Second set of tests using a sorted collection, std::set.
@@ -65,26 +65,26 @@ ATF_TEST_CASE_BODY(join)
 
         words.clear();
         str = join(words, ",");
-        ATF_REQUIRE_EQ(str, "");
+        ATF_REQUIRE_STREQ(str, "");
 
         words.clear();
         words.insert("");
         str = join(words, ",");
-        ATF_REQUIRE_EQ(str, "");
+        ATF_REQUIRE_STREQ(str, "");
 
         words.clear();
         words.insert("foo");
         words.insert("");
         words.insert("baz");
         str = join(words, ",");
-        ATF_REQUIRE_EQ(str, ",baz,foo");
+        ATF_REQUIRE_STREQ(str, ",baz,foo");
 
         words.clear();
         words.insert("foo");
         words.insert("bar");
         words.insert("baz");
         str = join(words, ",");
-        ATF_REQUIRE_EQ(str, "bar,baz,foo");
+        ATF_REQUIRE_STREQ(str, "bar,baz,foo");
     }
 }
 
@@ -126,57 +126,57 @@ ATF_TEST_CASE_BODY(split)
     std::vector<std::string> words;
 
     words = split("", " ");
-    ATF_REQUIRE_EQ(words.size(), 0);
+    ATF_REQUIRE_INTEQ(words.size(), 0);
 
     words = split(" ", " ");
-    ATF_REQUIRE_EQ(words.size(), 0);
+    ATF_REQUIRE_INTEQ(words.size(), 0);
 
     words = split("    ", " ");
-    ATF_REQUIRE_EQ(words.size(), 0);
+    ATF_REQUIRE_INTEQ(words.size(), 0);
 
     words = split("a b", " ");
-    ATF_REQUIRE_EQ(words.size(), 2);
-    ATF_REQUIRE_EQ(words[0], "a");
-    ATF_REQUIRE_EQ(words[1], "b");
+    ATF_REQUIRE_INTEQ(words.size(), 2);
+    ATF_REQUIRE_STREQ(words[0], "a");
+    ATF_REQUIRE_STREQ(words[1], "b");
 
     words = split("a b c d", " ");
-    ATF_REQUIRE_EQ(words.size(), 4);
-    ATF_REQUIRE_EQ(words[0], "a");
-    ATF_REQUIRE_EQ(words[1], "b");
-    ATF_REQUIRE_EQ(words[2], "c");
-    ATF_REQUIRE_EQ(words[3], "d");
+    ATF_REQUIRE_INTEQ(words.size(), 4);
+    ATF_REQUIRE_STREQ(words[0], "a");
+    ATF_REQUIRE_STREQ(words[1], "b");
+    ATF_REQUIRE_STREQ(words[2], "c");
+    ATF_REQUIRE_STREQ(words[3], "d");
 
     words = split("foo bar", " ");
-    ATF_REQUIRE_EQ(words.size(), 2);
-    ATF_REQUIRE_EQ(words[0], "foo");
-    ATF_REQUIRE_EQ(words[1], "bar");
+    ATF_REQUIRE_INTEQ(words.size(), 2);
+    ATF_REQUIRE_STREQ(words[0], "foo");
+    ATF_REQUIRE_STREQ(words[1], "bar");
 
     words = split("foo bar baz foobar", " ");
-    ATF_REQUIRE_EQ(words.size(), 4);
-    ATF_REQUIRE_EQ(words[0], "foo");
-    ATF_REQUIRE_EQ(words[1], "bar");
-    ATF_REQUIRE_EQ(words[2], "baz");
-    ATF_REQUIRE_EQ(words[3], "foobar");
+    ATF_REQUIRE_INTEQ(words.size(), 4);
+    ATF_REQUIRE_STREQ(words[0], "foo");
+    ATF_REQUIRE_STREQ(words[1], "bar");
+    ATF_REQUIRE_STREQ(words[2], "baz");
+    ATF_REQUIRE_STREQ(words[3], "foobar");
 
     words = split(" foo bar", " ");
-    ATF_REQUIRE_EQ(words.size(), 2);
-    ATF_REQUIRE_EQ(words[0], "foo");
-    ATF_REQUIRE_EQ(words[1], "bar");
+    ATF_REQUIRE_INTEQ(words.size(), 2);
+    ATF_REQUIRE_STREQ(words[0], "foo");
+    ATF_REQUIRE_STREQ(words[1], "bar");
 
     words = split("foo  bar", " ");
-    ATF_REQUIRE_EQ(words.size(), 2);
-    ATF_REQUIRE_EQ(words[0], "foo");
-    ATF_REQUIRE_EQ(words[1], "bar");
+    ATF_REQUIRE_INTEQ(words.size(), 2);
+    ATF_REQUIRE_STREQ(words[0], "foo");
+    ATF_REQUIRE_STREQ(words[1], "bar");
 
     words = split("foo bar ", " ");
-    ATF_REQUIRE_EQ(words.size(), 2);
-    ATF_REQUIRE_EQ(words[0], "foo");
-    ATF_REQUIRE_EQ(words[1], "bar");
+    ATF_REQUIRE_INTEQ(words.size(), 2);
+    ATF_REQUIRE_STREQ(words[0], "foo");
+    ATF_REQUIRE_STREQ(words[1], "bar");
 
     words = split("  foo  bar  ", " ");
-    ATF_REQUIRE_EQ(words.size(), 2);
-    ATF_REQUIRE_EQ(words[0], "foo");
-    ATF_REQUIRE_EQ(words[1], "bar");
+    ATF_REQUIRE_INTEQ(words.size(), 2);
+    ATF_REQUIRE_STREQ(words[0], "foo");
+    ATF_REQUIRE_STREQ(words[1], "bar");
 }
 
 ATF_TEST_CASE(split_delims);
@@ -191,26 +191,26 @@ ATF_TEST_CASE_BODY(split_delims)
     std::vector<std::string> words;
 
     words = split("", "/");
-    ATF_REQUIRE_EQ(words.size(), 0);
+    ATF_REQUIRE_INTEQ(words.size(), 0);
 
     words = split(" ", "/");
-    ATF_REQUIRE_EQ(words.size(), 1);
-    ATF_REQUIRE_EQ(words[0], " ");
+    ATF_REQUIRE_INTEQ(words.size(), 1);
+    ATF_REQUIRE_STREQ(words[0], " ");
 
     words = split("    ", "/");
-    ATF_REQUIRE_EQ(words.size(), 1);
-    ATF_REQUIRE_EQ(words[0], "    ");
+    ATF_REQUIRE_INTEQ(words.size(), 1);
+    ATF_REQUIRE_STREQ(words[0], "    ");
 
     words = split("a/b", "/");
-    ATF_REQUIRE_EQ(words.size(), 2);
-    ATF_REQUIRE_EQ(words[0], "a");
-    ATF_REQUIRE_EQ(words[1], "b");
+    ATF_REQUIRE_INTEQ(words.size(), 2);
+    ATF_REQUIRE_STREQ(words[0], "a");
+    ATF_REQUIRE_STREQ(words[1], "b");
 
     words = split("aLONGDELIMbcdLONGDELIMef", "LONGDELIM");
-    ATF_REQUIRE_EQ(words.size(), 3);
-    ATF_REQUIRE_EQ(words[0], "a");
-    ATF_REQUIRE_EQ(words[1], "bcd");
-    ATF_REQUIRE_EQ(words[2], "ef");
+    ATF_REQUIRE_INTEQ(words.size(), 3);
+    ATF_REQUIRE_STREQ(words[0], "a");
+    ATF_REQUIRE_STREQ(words[1], "bcd");
+    ATF_REQUIRE_STREQ(words[2], "ef");
 }
 
 ATF_TEST_CASE(trim);
@@ -274,12 +274,12 @@ ATF_TEST_CASE_BODY(to_bytes)
 {
     using atf::text::to_bytes;
 
-    ATF_REQUIRE_EQ(0, to_bytes("0"));
-    ATF_REQUIRE_EQ(12345, to_bytes("12345"));
-    ATF_REQUIRE_EQ(2 * 1024, to_bytes("2k"));
-    ATF_REQUIRE_EQ(4 * 1024 * 1024, to_bytes("4m"));
-    ATF_REQUIRE_EQ(int64_t(8) * 1024 * 1024 * 1024, to_bytes("8g"));
-    ATF_REQUIRE_EQ(int64_t(16) * 1024 * 1024 * 1024 * 1024, to_bytes("16t"));
+    ATF_REQUIRE_INTEQ(0, to_bytes("0"));
+    ATF_REQUIRE_INTEQ(12345, to_bytes("12345"));
+    ATF_REQUIRE_INTEQ(2 * 1024, to_bytes("2k"));
+    ATF_REQUIRE_INTEQ(4 * 1024 * 1024, to_bytes("4m"));
+    ATF_REQUIRE_INTEQ(int64_t(8) * 1024 * 1024 * 1024, to_bytes("8g"));
+    ATF_REQUIRE_INTEQ(int64_t(16) * 1024 * 1024 * 1024 * 1024, to_bytes("16t"));
 
     ATF_REQUIRE_THROW_RE(std::runtime_error, "Empty", to_bytes(""));
     ATF_REQUIRE_THROW_RE(std::runtime_error, "Unknown size unit 'd'",
@@ -297,9 +297,9 @@ ATF_TEST_CASE_BODY(to_string)
 {
     using atf::text::to_string;
 
-    ATF_REQUIRE_EQ(to_string('a'), "a");
-    ATF_REQUIRE_EQ(to_string("a"), "a");
-    ATF_REQUIRE_EQ(to_string(5), "5");
+    ATF_REQUIRE_STREQ(to_string('a'), "a");
+    ATF_REQUIRE_STREQ(to_string("a"), "a");
+    ATF_REQUIRE_STREQ(to_string(5), "5");
 }
 
 ATF_TEST_CASE(to_type);
@@ -311,8 +311,8 @@ ATF_TEST_CASE_BODY(to_type)
 {
     using atf::text::to_type;
 
-    ATF_REQUIRE_EQ(to_type<int>("0"), 0);
-    ATF_REQUIRE_EQ(to_type<int>("1234"), 1234);
+    ATF_REQUIRE_INTEQ(to_type<int>("0"), 0);
+    ATF_REQUIRE_INTEQ(to_type<int>("1234"), 1234);
     ATF_REQUIRE_THROW(std::runtime_error, to_type<int>("   "));
     ATF_REQUIRE_THROW(std::runtime_error, to_type<int>("0 a"));
     ATF_REQUIRE_THROW(std::runtime_error, to_type<int>("a"));
